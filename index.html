@@ -8169,5 +8169,305 @@ button[data-student-section^="act"] span { flex:1 1 auto!important; min-width:0!
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
 })();
 </script>
+
+<style id="portal-srl-mobile-responsive-final">
+/* =========================================================
+   PORTAL-SRL: perbaikan responsif menyeluruh.
+   Fokus: tidak ada konten terpotong/keluar layar pada HP.
+   Tidak mengubah fungsi JavaScript atau integrasi backend.
+   ========================================================= */
+*, *::before, *::after { box-sizing: border-box; }
+html { width:100%; max-width:100%; overflow-x:clip; }
+body { width:100%; max-width:100%; overflow-x:clip; }
+#app, #app main, #app section, #app article,
+#guru-board-container, #guru-board-container main {
+  min-width:0;
+  max-width:100%;
+}
+#app img, #guru-board-container img {
+  max-width:100%;
+}
+#app input, #app textarea, #app select, #app button,
+#guru-board-container input, #guru-board-container textarea,
+#guru-board-container select, #guru-board-container button {
+  max-width:100%;
+}
+#app table, #guru-board-container table { max-width:100%; }
+#app .overflow-x-auto, #guru-board-container .overflow-x-auto {
+  max-width:100%;
+  -webkit-overflow-scrolling:touch;
+}
+
+/* Banner aktivitas dan banner halaman: tampilkan gambar utuh,
+   bukan memotong sisi kiri/kanan dengan object-fit: cover. */
+#app section[aria-label*="Header Aktivitas"],
+#app section[aria-label*="Aktivitas 5"],
+#app .student-stimulasi-banner,
+#app .act5-banner,
+#app .srl-teacher-banner {
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+  height:auto !important;
+  min-height:0 !important;
+  overflow:hidden !important;
+}
+#app section[aria-label*="Header Aktivitas"] img,
+#app section[aria-label*="Aktivitas 5"] img,
+#app .student-stimulasi-banner img,
+#app .act5-banner img,
+#app .srl-teacher-banner img,
+#app img[alt*="Petunjuk Belajar"],
+#app img[alt*="Panduan Belajar"],
+#app img[alt*="Pengantar SRL"],
+#app img[alt^="Stimulasi"] {
+  display:block !important;
+  width:100% !important;
+  max-width:100% !important;
+  height:auto !important;
+  max-height:none !important;
+  min-height:0 !important;
+  aspect-ratio:auto !important;
+  object-fit:contain !important;
+  object-position:center center !important;
+}
+
+/* Isi aktivitas murid: hilangkan lebar minimum dan jarak kata
+   yang membuat paragraf tampak renggang pada layar sempit. */
+.student-activity-shell {
+  width:100% !important;
+  max-width:100% !important;
+  min-width:0 !important;
+}
+.student-activity-shell p,
+.student-activity-shell li,
+.student-activity-shell label,
+.student-activity-shell .activity-step-card,
+.student-activity-shell .activity-step-card * {
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.student-activity-shell p,
+.student-activity-shell .activity-step-card p {
+  text-align:left !important;
+  text-justify:auto !important;
+}
+.student-activity-shell .activity-step-card {
+  min-width:0 !important;
+  max-width:100% !important;
+}
+.student-activity-shell .activity-step-card > div {
+  min-width:0 !important;
+  max-width:100% !important;
+}
+.student-activity-shell .activity-step-card textarea,
+.student-activity-shell .activity-step-card input:not([type=file]):not([type=checkbox]):not([type=radio]),
+.student-activity-shell .activity-step-card select {
+  min-width:0 !important;
+  max-width:100% !important;
+}
+.student-activity-shell .activity-step-card input[type=file] {
+  width:100%;
+  min-width:0;
+  white-space:normal;
+}
+
+/* Header identitas UPI tetap satu baris dan menyesuaikan layar. */
+#srl-global-upi-header,
+#srl-global-upi-header .srl-header-inner {
+  width:100%;
+  max-width:100%;
+  min-width:0;
+}
+#srl-global-upi-header .srl-header-inner {
+  flex-wrap:nowrap;
+}
+#srl-global-upi-header .srl-brand {
+  min-width:0;
+  overflow-wrap:anywhere;
+}
+#srl-global-upi-header .srl-upi-logo {
+  flex-shrink:0;
+}
+
+/* Hindari elemen flex/grid memaksa halaman melebar. */
+#app .flex > *, #app .grid > *,
+#guru-board-container .flex > *, #guru-board-container .grid > * {
+  min-width:0;
+}
+#app h1, #app h2, #app h3, #app p,
+#guru-board-container h1, #guru-board-container h2,
+#guru-board-container h3, #guru-board-container p {
+  overflow-wrap:break-word;
+}
+
+@media (max-width:760px) {
+  #srl-global-upi-header { min-height:62px !important; }
+  #srl-global-upi-header .srl-header-inner {
+    width:calc(100% - 20px) !important;
+    min-height:62px !important;
+    gap:8px !important;
+    padding:6px 0 !important;
+  }
+  #srl-global-upi-header .srl-upi-logo {
+    width:clamp(104px, 34vw, 148px) !important;
+    max-width:40vw !important;
+    height:38px !important;
+  }
+  #srl-global-upi-header .srl-brand {
+    font-size:clamp(9px, 2.5vw, 13px) !important;
+    line-height:1.18 !important;
+  }
+  #srl-global-upi-header .srl-brand-subtitle {
+    font-size:clamp(8px, 2vw, 10px) !important;
+    line-height:1.15 !important;
+    margin-top:2px !important;
+  }
+
+  #app main, #guru-board-container main {
+    padding-left:12px !important;
+    padding-right:12px !important;
+  }
+  #app .student-activity-shell {
+    padding:10px !important;
+    border-radius:16px !important;
+  }
+  .student-activity-shell .student-activity-hero {
+    padding:15px !important;
+    min-height:0 !important;
+  }
+  .student-activity-shell .student-activity-hero h2 {
+    font-size:clamp(20px, 5.5vw, 28px) !important;
+    line-height:1.2 !important;
+    max-width:100% !important;
+  }
+  .student-activity-shell .student-activity-hero p {
+    font-size:14px !important;
+    line-height:1.5 !important;
+  }
+
+  /* Susunan kartu: nomor dan ikon tidak saling menimpa. */
+  .student-activity-shell .activity-step-card {
+    display:grid !important;
+    grid-template-columns:34px minmax(0,1fr) !important;
+    grid-template-rows:auto auto !important;
+    gap:8px 10px !important;
+    padding:12px !important;
+  }
+  .student-activity-shell .activity-step-card > :first-child {
+    grid-column:1 !important;
+    grid-row:1 !important;
+    width:32px !important;
+    height:32px !important;
+    font-size:15px !important;
+    align-self:start !important;
+  }
+  .student-activity-shell .activity-step-card > :nth-child(2) {
+    grid-column:1 !important;
+    grid-row:2 !important;
+    display:flex !important;
+    width:32px !important;
+    height:32px !important;
+    font-size:24px !important;
+    align-self:start !important;
+  }
+  .student-activity-shell .activity-step-card > :nth-child(3) {
+    grid-column:2 !important;
+    grid-row:1 / span 2 !important;
+    min-width:0 !important;
+  }
+  .student-activity-shell .activity-step-card .grid {
+    grid-template-columns:minmax(0,1fr) !important;
+  }
+  .student-activity-shell .activity-submit-row {
+    flex-direction:column !important;
+    align-items:stretch !important;
+  }
+  .student-activity-shell .activity-submit-row button {
+    width:100% !important;
+  }
+  .student-activity-shell .activity-primary-actions {
+    flex-wrap:wrap !important;
+    gap:8px !important;
+  }
+  .student-activity-shell .activity-primary-actions button {
+    flex:1 1 100% !important;
+    width:100% !important;
+    max-width:100% !important;
+    white-space:normal !important;
+    font-size:13px !important;
+  }
+  .student-activity-shell .activity-navigation-actions {
+    gap:8px !important;
+  }
+  .student-activity-shell .activity-navigation-actions button {
+    flex:1 1 0 !important;
+    width:auto !important;
+    max-width:50% !important;
+    min-width:0 !important;
+    white-space:normal !important;
+    overflow-wrap:anywhere;
+    font-size:12px !important;
+  }
+
+  /* Kartu, formulir, tabel, dan modal tidak melewati viewport. */
+  #app .rounded-2xl, #app .rounded-3xl,
+  #guru-board-container .rounded-2xl,
+  #guru-board-container .rounded-3xl {
+    max-width:100%;
+  }
+  .portal-modal-backdrop { padding:10px !important; }
+  .portal-modal-card {
+    width:100% !important;
+    max-width:440px !important;
+    max-height:88dvh !important;
+  }
+  #mobile-menu-drawer {
+    max-width:min(88vw, 340px) !important;
+  }
+}
+
+@media (max-width:420px) {
+  #srl-global-upi-header .srl-header-inner { gap:6px !important; }
+  #srl-global-upi-header .srl-upi-logo {
+    width:clamp(96px, 32vw, 124px) !important;
+    max-width:36vw !important;
+    height:34px !important;
+  }
+  #srl-global-upi-header .srl-brand {
+    font-size:clamp(8px, 2.35vw, 10px) !important;
+  }
+  #srl-global-upi-header .srl-brand-subtitle {
+    display:block !important;
+    font-size:7.5px !important;
+  }
+  #app main, #guru-board-container main {
+    padding-left:9px !important;
+    padding-right:9px !important;
+  }
+  .student-activity-shell .activity-step-card {
+    grid-template-columns:30px minmax(0,1fr) !important;
+    gap:7px 8px !important;
+    padding:10px !important;
+  }
+  .student-activity-shell .activity-step-card > :first-child,
+  .student-activity-shell .activity-step-card > :nth-child(2) {
+    width:28px !important;
+    height:28px !important;
+  }
+  .student-activity-shell .activity-step-card h3 {
+    font-size:16px !important;
+  }
+}
+
+/* Pengguna yang mengurangi animasi tidak menerima gerakan dekoratif. */
+@media (prefers-reduced-motion:reduce) {
+  #srl-global-upi-header .srl-leaf,
+  #srl-global-leaf-rain .srl-rain-leaf {
+    animation:none !important;
+  }
+}
+</style>
+
 </body>
 </html>
