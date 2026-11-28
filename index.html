@@ -893,6 +893,36 @@
 }
 </style>
 
+
+<style id="portal-srl-student-mobile-banner-no-crop">
+/* Perbaikan khusus banner pada Portal Murid di layar HP.
+   Tinggi gambar mengikuti rasio aslinya agar bagian atas/bawah tidak terpotong. */
+@media (max-width: 760px) {
+  #app img[alt="Banner Petunjuk Belajar PORTAL-SRL"],
+  #app section[aria-label="Header Aktivitas 1 — Sekolah Ramah Lingkungan"] img,
+  #app section[aria-label="Header Aktivitas 5 — Sekolah Ramah Lingkungan"] img,
+  #app .act5-banner img {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    aspect-ratio: auto !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+  }
+
+  #app section[aria-label="Header Aktivitas 1 — Sekolah Ramah Lingkungan"],
+  #app section[aria-label="Header Aktivitas 5 — Sekolah Ramah Lingkungan"],
+  #app .act5-banner {
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+  }
+}
+</style>
+
 </head>
 <body class="overflow-x-hidden min-h-screen bg-[#f4f9f1]">
 <div id="srl-global-leaf-rain" aria-hidden="true">
