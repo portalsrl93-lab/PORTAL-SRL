@@ -6623,6 +6623,61 @@ function renderStudentEvidenceUploader(actId, kind, stepNumber) {
 }
 </style>
 
+
+
+<style id="portal-srl-guru-header-compact-final">
+/* Header/banner Portal Guru dipadatkan tanpa mengubah isi atau fungsi portal. */
+#guru-board-container .srl-teacher-banner {
+  height: clamp(180px, 15vw, 250px) !important;
+  min-height: 0 !important;
+  max-height: 250px !important;
+  width: calc(100% - 2rem) !important;
+  max-width: 1920px !important;
+  overflow: hidden !important;
+  margin-top: 1rem !important;
+  border-radius: 16px !important;
+}
+#guru-board-container .srl-teacher-banner > .srl-teacher-banner-img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center 52% !important;
+}
+#guru-board-container .srl-teacher-banner .srl-banner-overlay {
+  min-height: 0 !important;
+  padding: 14px 18px !important;
+}
+@media (max-width: 760px) {
+  #guru-board-container .srl-teacher-banner {
+    width: calc(100% - 1rem) !important;
+    height: 132px !important;
+    max-height: 132px !important;
+    margin-top: .75rem !important;
+    border-radius: 12px !important;
+  }
+  #guru-board-container .srl-teacher-banner .srl-banner-overlay {
+    padding: 8px !important;
+  }
+  #guru-board-container .srl-teacher-banner .srl-banner-title {
+    font-size: 1rem !important;
+    padding: 5px 8px !important;
+  }
+  #guru-board-container .srl-teacher-banner .srl-banner-subtitle {
+    font-size: .68rem !important;
+    padding: 3px 6px !important;
+  }
+}
+@media (max-width: 420px) {
+  #guru-board-container .srl-teacher-banner {
+    height: 112px !important;
+    max-height: 112px !important;
+  }
+}
+</style>
+
 </body></html>`;
             const win = window.open('', '_blank');
             if (!win) { showModal('Jendela Laporan Diblokir', 'Izinkan pop-up untuk PORTAL-SRL, lalu tekan tombol Unduh Laporan Murid kembali.', 'warning'); return; }
@@ -8467,6 +8522,61 @@ body { width:100%; max-width:100%; overflow-x:clip; }
   #srl-global-upi-header .srl-leaf,
   #srl-global-leaf-rain .srl-rain-leaf {
     animation:none !important;
+  }
+}
+</style>
+
+
+
+<style id="portal-srl-guru-header-compact-final">
+/* Header/banner Portal Guru dipadatkan tanpa mengubah isi atau fungsi portal. */
+#guru-board-container .srl-teacher-banner {
+  height: clamp(180px, 15vw, 250px) !important;
+  min-height: 0 !important;
+  max-height: 250px !important;
+  width: calc(100% - 2rem) !important;
+  max-width: 1920px !important;
+  overflow: hidden !important;
+  margin-top: 1rem !important;
+  border-radius: 16px !important;
+}
+#guru-board-container .srl-teacher-banner > .srl-teacher-banner-img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  object-fit: cover !important;
+  object-position: center 52% !important;
+}
+#guru-board-container .srl-teacher-banner .srl-banner-overlay {
+  min-height: 0 !important;
+  padding: 14px 18px !important;
+}
+@media (max-width: 760px) {
+  #guru-board-container .srl-teacher-banner {
+    width: calc(100% - 1rem) !important;
+    height: 132px !important;
+    max-height: 132px !important;
+    margin-top: .75rem !important;
+    border-radius: 12px !important;
+  }
+  #guru-board-container .srl-teacher-banner .srl-banner-overlay {
+    padding: 8px !important;
+  }
+  #guru-board-container .srl-teacher-banner .srl-banner-title {
+    font-size: 1rem !important;
+    padding: 5px 8px !important;
+  }
+  #guru-board-container .srl-teacher-banner .srl-banner-subtitle {
+    font-size: .68rem !important;
+    padding: 3px 6px !important;
+  }
+}
+@media (max-width: 420px) {
+  #guru-board-container .srl-teacher-banner {
+    height: 112px !important;
+    max-height: 112px !important;
   }
 }
 </style>
